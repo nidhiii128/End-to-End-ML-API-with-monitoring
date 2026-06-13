@@ -1,4 +1,4 @@
-# 🧠 Sentiment Analysis API — Production ML Service
+# Sentiment Analysis API — Production ML Service
 
 > End-to-end ML API with live monitoring dashboard. Built for real-world deployment, not just demo notebooks.
 
@@ -201,6 +201,12 @@ For lower latency: add `device=0` in `model.py` to use GPU, or quantize with `op
 
 ---
 
-## License
+## Demo
 
-MIT
+<img width="1912" height="967" alt="Screenshot 2026-06-13 130604" src="https://github.com/user-attachments/assets/932dedaa-9cb6-44cd-8c83-ad8d0137bab5" />
+
+<img width="1915" height="888" alt="Screenshot 2026-06-13 131707" src="https://github.com/user-attachments/assets/2dc4a54e-46c1-4817-b0c1-4143bfb7f22d" />
+
+<img width="1894" height="892" alt="Screenshot 2026-06-13 131716" src="https://github.com/user-attachments/assets/21a05ddd-e22c-47d0-9b7a-d8530c553990" />
+
+
