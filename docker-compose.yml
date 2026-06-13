@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+
+  # ── Inference API ──────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentiment-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - prediction_data:/data        # persists SQLite DB across restarts
+    environment:
+      DB_PATH: /data/predictions.db
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s              # allow time for model to load
+
+  # ── Monitoring Dashboard ───────────────────────────────────────────────────
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: sentiment-dashboard
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE_URL: http://api:8000
+      REFRESH_INTERVAL_SECS: "30"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  prediction_data:
+    driver: local
