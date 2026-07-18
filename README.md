@@ -59,7 +59,7 @@
 ## Quickstart (Docker — recommended)
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/sentiment-ml-api
+git clone https://github.com/nidhiii128/End-to-End-ML-API-with-monitoring.git
 cd sentiment-ml-api
 
 # Build and run both services
